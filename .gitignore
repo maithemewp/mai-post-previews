@@ -13,7 +13,6 @@
 # the stable committed record.
 /vendor/composer/installed.php
 !/vendor/embed/
-!/vendor/ml/
 !/vendor/nyholm/
 !/vendor/oscarotero/
 !/vendor/psr/

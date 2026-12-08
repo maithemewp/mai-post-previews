@@ -21,10 +21,6 @@ class ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48
         array (
             'Nyholm\\Psr7\\' => 12,
         ),
-        'M' =>
-        array (
-            'ML\\JsonLD\\' => 10,
-        ),
         'H' =>
         array (
             'HtmlParser\\' => 11,
@@ -53,10 +49,6 @@ class ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48
         array (
             0 => __DIR__ . '/..' . '/nyholm/psr7/src',
         ),
-        'ML\\JsonLD\\' =>
-        array (
-            0 => __DIR__ . '/..' . '/ml/json-ld',
-        ),
         'HtmlParser\\' =>
         array (
             0 => __DIR__ . '/..' . '/oscarotero/html-parser/src',
@@ -71,16 +63,6 @@ class ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48
         ),
     );
 
-    public static $prefixesPsr0 = array (
-        'M' =>
-        array (
-            'ML\\IRI' =>
-            array (
-                0 => __DIR__ . '/..' . '/ml/iri',
-            ),
-        ),
-    );
-
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
     );
@@ -90,7 +72,6 @@ class ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48
         return \Closure::bind(function () use ($loader) {
             $loader->prefixLengthsPsr4 = ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48::$prefixLengthsPsr4;
             $loader->prefixDirsPsr4 = ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48::$prefixDirsPsr4;
-            $loader->prefixesPsr0 = ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48::$prefixesPsr0;
             $loader->classMap = ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48::$classMap;
 
         }, null, ClassLoader::class);

@@ -1,8 +1,8 @@
 {
     "require": {
         "yahnis-elsts/plugin-update-checker": "^6",
-        "embed/embed": "^4.4",
-        "nyholm/psr7": "^1.5"
+        "embed/embed": "^4.8",
+        "nyholm/psr7": "^1.8"
     },
     "repositories": [
         {
@@ -23,5 +23,10 @@
         "post-update-cmd": [
             "@install-git-hooks"
         ]
+    },
+    "config": {
+        "platform": {
+            "php": "8.1"
+        }
     }
 }
