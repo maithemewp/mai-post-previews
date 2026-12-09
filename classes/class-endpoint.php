@@ -37,24 +37,6 @@ class Mai_Post_Preview_Endpoint {
 			[
 				'methods'             => 'PUT',
 				'callback'            => [ $this, 'rest_callback' ],
-				'args'                => [
-					'urls' => [
-						'required'          => true,
-						'sanitize_callback' => 'maipp_sanitize_urls',
-						'validate_callback' => function( $param, $request, $key ) {
-							if ( ! is_array( $param ) ) {
-								return false;
-							}
-
-							// Limit number of URLs to prevent abuse.
-							if ( count( $param ) > 50 ) {
-								return false;
-							}
-
-							return true;
-						}
-					],
-				],
 				'permission_callback' => function() {
 					return true;
 				},
@@ -89,8 +71,18 @@ class Mai_Post_Preview_Endpoint {
 				);
 			}
 
-			$urls = $request->get_body();
-			$urls = explode( ',', $urls );
+			$urls = explode( ',', $request->get_body() );
+
+			// Limit the number of URLs to prevent abuse.
+			if ( count( $urls ) > 50 ) {
+				return rest_ensure_response(
+					[
+						'success' => false,
+						'message' => __( 'Too many URLs.', 'mai-post-previews' ),
+					]
+				);
+			}
+
 			$urls = maipp_sanitize_urls( $urls );
 
 			// If no urls, return error.
