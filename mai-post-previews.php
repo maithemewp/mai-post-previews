@@ -4,7 +4,7 @@
  * Plugin Name:     Mai Post Previews
  * Plugin URI:      https://bizbudding.com
  * Description:     Show a preview embed of external posts via meta data.
- * Version:         0.4.0-beta.1
+ * Version:         0.4.0
  * Requires PHP:    8.1
  *
  * Author:          BizBudding, Mike Hemberger
@@ -93,7 +93,7 @@ final class Mai_Post_Previews_Plugin {
 	private function setup_constants() {
 		// Plugin version.
 		if ( ! defined( 'MAI_POST_PREVIEWS_VERSION' ) ) {
-			define( 'MAI_POST_PREVIEWS_VERSION', '0.4.0-beta.1' );
+			define( 'MAI_POST_PREVIEWS_VERSION', '0.4.0' );
 		}
 
 		// Plugin Folder Path.
