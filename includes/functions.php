@@ -130,8 +130,8 @@ function maipp_get_key( $url ) {
  * @return array
  */
 function maipp_sanitize_urls( array $urls ) {
-	$urls = array_filter( $urls );
 	$urls = array_map( 'maipp_sanitize_url', $urls );
+	$urls = array_filter( $urls, fn( $url ) => (bool) parse_url( $url, PHP_URL_HOST ) );
 	$urls = array_unique( $urls );
 	$urls = array_values( $urls );
 	sort( $urls );
@@ -146,8 +146,8 @@ function maipp_sanitize_urls( array $urls ) {
  *
  * @param string $url The URL.
  *
- * @return array
+ * @return string
  */
 function maipp_sanitize_url( $url ) {
-	return trailingslashit( esc_url( (string) $url ) );
+	return trailingslashit( esc_url_raw( (string) $url ) );
 }

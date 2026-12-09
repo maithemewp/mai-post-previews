@@ -109,7 +109,7 @@ class Mai_Post_Preview {
 			$data['title'] = '&nbsp;';
 			$data['desc']  = '&nbsp;';
 
-			$html .= sprintf( '<div class="%s" data-url="%s">', $class, $data['url'] );
+			$html .= sprintf( '<div class="%s" data-url="%s">', $class, esc_url( $data['url'] ) );
 			$html .= '<div class="mai-post-preview-figure"></div>';
 		}
 		// No ajax.
@@ -125,7 +125,7 @@ class Mai_Post_Preview {
 
 			// Build inner HTML.
 			$html .= '<div class="mai-post-preview-inner">';
-				$html .= sprintf( '<p class="mai-post-preview-domain">%s</p>', esc_html( ltrim( (string) $data['host'], 'www.' ) ) );
+				$html .= sprintf( '<p class="mai-post-preview-domain">%s</p>', esc_html( preg_replace( '/^www\./', '', (string) $data['host'] ) ) );
 				$html .= sprintf( '<h3 class="mai-post-preview-title">%s</h3>', esc_html( $data['title'] ) );
 				$html .= sprintf( '<p class="mai-post-preview-desc">%s</p>', esc_html( $data['desc'] ) );
 			$html .= '</div>';
