@@ -4,6 +4,8 @@
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 use Embed\Embed;
+use Embed\Http\CurlClient;
+use Embed\Http\Crawler;
 
 /**
  * Mai Post Preview data fetcher.
@@ -38,8 +40,7 @@ class Mai_Post_Preview_Data {
 
 	/**
 	 * Gets data from an array of urls asynchronously.
-	 * This does not check transients because it is only called via the REST API.
-	 * Updates cache.
+	 * Uses cached data where it exists and fetches and caches the rest.
 	 *
 	 * @since 0.1.0
 	 *
@@ -47,28 +48,71 @@ class Mai_Post_Preview_Data {
 	 */
 	function get_data_from_urls() {
 		$data  = [];
-		$embed = new Embed();
-		$infos = $embed->getMulti( ...$this->urls );
+		$fetch = [];
+
+		// Use cached data where we have it, and only fetch the rest.
+		foreach ( $this->urls as $url ) {
+			$cached = maipp_get_transient( $url );
+
+			if ( false !== $cached ) {
+				$data[ $url ] = $cached;
+				continue;
+			}
+
+			$fetch[] = $url;
+		}
+
+		if ( ! $fetch ) {
+			return $data;
+		}
+
+		$embed = $this->get_embed();
+
+		try {
+			$infos = $embed->getMulti( ...$fetch );
+		} catch ( \Throwable $e ) {
+			// A blocked URL fails the whole batch, so fetch each URL on its own.
+			$infos = [];
+
+			foreach ( $fetch as $index => $url ) {
+				try {
+					$infos[ $index ] = $embed->get( $url );
+				} catch ( \Throwable $e ) {
+					$infos[ $index ] = null;
+				}
+			}
+		}
 
 		// Loop through the results.
 		foreach ( $infos as $index => $info ) {
+			$url    = $fetch[ $index ];
 			$values = [];
 
 			// If no errors, get data.
 			if ( $info && 200 === $info->getResponse()->getStatusCode() ) {
-				$values = $this->data_from_info( $info );
+				$values = $this->data_from_info( $info, $url );
 			}
 
-			// Set data.
-			$data[ $this->urls[ $index ] ] = $values;
-		}
-
-		// Store in cache.
-		foreach ( $data as $url => $values ) {
+			// Set data and cache it.
+			$data[ $url ] = $values;
 			maipp_set_transient( $url, $values );
 		}
 
 		return $data;
+	}
+
+	/**
+	 * Gets an Embed instance whose network errors come back as failed responses instead of exceptions.
+	 *
+	 * @since 0.4.0
+	 *
+	 * @return Embed
+	 */
+	function get_embed() {
+		$client = new CurlClient();
+		$client->setSettings( [ 'ignored_errors' => true ] );
+
+		return new Embed( new Crawler( $client ) );
 	}
 
 	/**
@@ -83,12 +127,11 @@ class Mai_Post_Preview_Data {
 		// Check transient.
 		if ( false === ( $data = maipp_get_transient( $this->urls ) ) ) {
 			$data  = [];
-			$embed = new Embed();
-			$info  = $embed->get( $this->urls );
+			$info = $this->get_embed()->get( $this->urls );
 
 			// If no error, get data.
 			if ( $info && 200 === $info->getResponse()->getStatusCode() ) {
-				$data = $this->data_from_info( $info );
+				$data = $this->data_from_info( $info, $this->urls );
 			}
 
 			// Store in cache.
@@ -103,25 +146,23 @@ class Mai_Post_Preview_Data {
 	 *
 	 * @since 0.1.0
 	 *
-	 * @param object Embed info data.
+	 * @param object $info Embed info data.
+	 * @param string $url  The URL the info was fetched from.
 	 *
 	 * @return array
 	 */
-	function data_from_info( $info ) {
-		static $i = 0;
-
+	function data_from_info( $info, $url ) {
 		// Initial data.
 		$metas = $info->getMetas();
 
 		// Vars.
-		$url   = $this->get_url( $i );
 		$image = $metas->url( 'og:image' );
 		$title = $metas->str( 'og:title' );
 		$desc  = $metas->str( 'og:description' );
 
  		// Fallbacks.
 		$host  = (string) parse_url( $url, PHP_URL_HOST );
-		$host  = ltrim( (string) $host, 'www.' );
+		$host  = preg_replace( '/^www\./', '', (string) $host );
 		$image = $info->image;
 		$image = $image ? $image->__toString() : '';
 		$image = $image ?: $metas->url( 'twitter:image' );
@@ -132,8 +173,6 @@ class Mai_Post_Preview_Data {
 		$desc  = $desc ?: (string) $info->description;
 		$desc  = rtrim( (string) $desc, '.' ) . '...';
 
-		$i++;
-
 		$data = [
 			'url'   => $url,
 			'image' => $image,
@@ -143,18 +182,5 @@ class Mai_Post_Preview_Data {
 		];
 
 		return $data;
-	}
-
-	/**
-	 * Gets fallback URL from field value(s).
-	 *
-	 * @since 0.1.1
-	 *
-	 * @param int $i The index.
-	 *
-	 * @return string
-	 */
-	function get_url( $i ) {
-		return isset( $this->urls[ $i ] ) ? $this->urls[ $i ] : '';
 	}
 }
