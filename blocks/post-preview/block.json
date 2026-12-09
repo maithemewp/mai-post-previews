@@ -5,7 +5,7 @@
 	"category": "widgets",
 	"keywords": [ "embed", "post", "preview" ],
 	"icon": "embed-post",
-	"textdomain": "mai-locations",
+	"textdomain": "mai-post-previews",
 	"editorStyle": "file:./../../assets/css/mai-post-previews.min.css",
 	"acf": {
 		"blockVersion": 3
