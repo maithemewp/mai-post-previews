@@ -8,76 +8,58 @@ class ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48
 {
     public static $files = array (
         '09fc349b549513bf7f4291502426f919' => __DIR__ . '/..' . '/embed/embed/src/functions.php',
-        '256558b1ddf2fa4366ea7d7602798dd1' => __DIR__ . '/..' . '/yahnis-elsts/plugin-update-checker/load-v5p5.php',
+        'd7b84b18862ca404853ecae4a88762f0' => __DIR__ . '/..' . '/yahnis-elsts/plugin-update-checker/load-v6p0.php',
     );
 
     public static $prefixLengthsPsr4 = array (
-        'P' => 
+        'P' =>
         array (
             'Psr\\Http\\Message\\' => 17,
             'Psr\\Http\\Client\\' => 16,
         ),
-        'N' => 
+        'N' =>
         array (
             'Nyholm\\Psr7\\' => 12,
         ),
-        'M' => 
-        array (
-            'ML\\JsonLD\\' => 10,
-        ),
-        'H' => 
+        'H' =>
         array (
             'HtmlParser\\' => 11,
         ),
-        'E' => 
+        'E' =>
         array (
             'Embed\\' => 6,
         ),
-        'C' => 
+        'C' =>
         array (
             'Composer\\CaBundle\\' => 18,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Psr\\Http\\Message\\' => 
+        'Psr\\Http\\Message\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-factory/src',
             1 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
-        'Psr\\Http\\Client\\' => 
+        'Psr\\Http\\Client\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-client/src',
         ),
-        'Nyholm\\Psr7\\' => 
+        'Nyholm\\Psr7\\' =>
         array (
             0 => __DIR__ . '/..' . '/nyholm/psr7/src',
         ),
-        'ML\\JsonLD\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/ml/json-ld',
-        ),
-        'HtmlParser\\' => 
+        'HtmlParser\\' =>
         array (
             0 => __DIR__ . '/..' . '/oscarotero/html-parser/src',
         ),
-        'Embed\\' => 
+        'Embed\\' =>
         array (
             0 => __DIR__ . '/..' . '/embed/embed/src',
         ),
-        'Composer\\CaBundle\\' => 
+        'Composer\\CaBundle\\' =>
         array (
             0 => __DIR__ . '/..' . '/composer/ca-bundle/src',
-        ),
-    );
-
-    public static $prefixesPsr0 = array (
-        'M' => 
-        array (
-            'ML\\IRI' => 
-            array (
-                0 => __DIR__ . '/..' . '/ml/iri',
-            ),
         ),
     );
 
@@ -90,7 +72,6 @@ class ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48
         return \Closure::bind(function () use ($loader) {
             $loader->prefixLengthsPsr4 = ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48::$prefixLengthsPsr4;
             $loader->prefixDirsPsr4 = ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48::$prefixDirsPsr4;
-            $loader->prefixesPsr0 = ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48::$prefixesPsr0;
             $loader->classMap = ComposerStaticInit9c32fd546e05eca7e1da9c732d5acf48::$classMap;
 
         }, null, ClassLoader::class);

@@ -1,0 +1,91 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Constant MAI_POST_PREVIEWS_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: blocks/post-preview/block.php
+
+		-
+			message: '#^Constant MAI_POST_PREVIEWS_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: blocks/post-preview/block.php
+
+		-
+			message: '#^Constant MAI_POST_PREVIEWS_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: blocks/post-preview/block.php
+
+		-
+			message: '#^Function get_field not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: blocks/post-preview/block.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: classes/class-data.php
+
+		-
+			message: '#^Call to function is_wp_error\(\) with string will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: classes/class-endpoint.php
+
+		-
+			message: '#^Constant WP_DEBUG not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: classes/class-endpoint.php
+
+		-
+			message: '#^Method Mai_Post_Preview\:\:get\(\) with return type void returns string but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: classes/class-preview.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: classes/class-preview.php
+
+		-
+			message: '#^Call to function is_wp_error\(\) with array will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: includes/functions.php
+
+		-
+			message: '#^Constant HOUR_IN_SECONDS not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/functions.php
+
+		-
+			message: '#^Function maipp_get_preview\(\) should return string but returns null\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/functions.php
+
+		-
+			message: '#^Result of method Mai_Post_Preview\:\:get\(\) \(void\) is used\.$#'
+			identifier: method.void
+			count: 1
+			path: includes/functions.php
+
+		-
+			message: '#^Constant MAI_POST_PREVIEWS_DIR not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: mai-post-previews.php
+
+		-
+			message: '#^Static property Mai_Post_Previews_Plugin\:\:\$instance \(Mai_Post_Previews_Plugin\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: mai-post-previews.php

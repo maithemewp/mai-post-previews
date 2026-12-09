@@ -29,10 +29,22 @@
 	.then(function(data) {
 		if ( data.success ) {
 			Array.from( previews ).forEach( function( preview ) {
-				var url = preview.getAttribute( 'data-url' );
+				var url  = preview.getAttribute( 'data-url' );
+				var html = data.previews[url];
+
+				// Skip failed URLs, which come back as an error object.
+				if ( 'string' !== typeof html ) {
+					return;
+				}
+
 				var div = document.createElement( 'div' );
-				div.innerHTML = data.previews[url];
+				div.innerHTML = html;
 				var node = div.firstElementChild;
+
+				if ( ! node ) {
+					return;
+				}
+
 				preview.innerHTML = node.innerHTML;
 				preview.classList.remove( 'mai-post-preview-ajax' );
 			});
