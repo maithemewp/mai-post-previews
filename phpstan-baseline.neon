@@ -27,12 +27,6 @@ parameters:
 		-
 			message: '#^Left side of && is always true\.$#'
 			identifier: booleanAnd.leftAlwaysTrue
-			count: 2
-			path: classes/class-data.php
-
-		-
-			message: '#^PHPDoc tag @param has invalid value \(object Embed info data\.\)\: Unexpected token "Embed", expected variable at offset 86 on line 6$#'
-			identifier: phpDoc.parseError
 			count: 1
 			path: classes/class-data.php
 
@@ -75,24 +69,6 @@ parameters:
 		-
 			message: '#^Function maipp_get_preview\(\) should return string but returns null\.$#'
 			identifier: return.type
-			count: 1
-			path: includes/functions.php
-
-		-
-			message: '#^Function maipp_sanitize_url\(\) should return array but returns string\.$#'
-			identifier: return.type
-			count: 1
-			path: includes/functions.php
-
-		-
-			message: '#^Parameter \#1 \$array of function array_unique expects an array of values castable to string, array\<array\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: includes/functions.php
-
-		-
-			message: '#^Parameter \#1 \$string of function md5 expects string, array given\.$#'
-			identifier: argument.type
 			count: 1
 			path: includes/functions.php
 
