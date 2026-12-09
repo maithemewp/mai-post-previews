@@ -6,7 +6,7 @@ Updated: 2026-12-08 by Claude (Opus 5.5)
 0.4.0 is released from `master` (tag only, no GitHub Release). It ships the July 2025 error-handling work, the fleet "current and consistent" pass (embed/embed 4.8.1, updater 6.0, PHPStan level 5 with a baseline, fleet `.distignore` and `.gitattributes`) and fixes found in the pre-release smoke test:
 
 - The endpoint's required `urls` arg broke every uncached preview (400). Removed. The script sends a raw comma-joined body, so REST args never see it.
-- Network errors no longer throw (embed `ignored_errors`), cached URLs aren't refetched, and each preview gets its own URL instead of a `static $i` counter.
+- Network errors no longer throw (embed `ignored_errors`), blocked URLs are checked against embed's URL policy before the one parallel batch, cached URLs aren't refetched, and each preview gets its own URL instead of a `static $i` counter. Never fall back to fetching URLs one at a time: the endpoint is public, so that hands anyone a way to tie up PHP workers.
 - URLs use `esc_url_raw()` for keys and fetching, `esc_url()` on output, so `&` URLs load.
 
 ## Next

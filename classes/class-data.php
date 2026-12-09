@@ -66,26 +66,32 @@ class Mai_Post_Preview_Data {
 			return $data;
 		}
 
-		$embed = $this->get_embed();
+		$client  = $this->get_client();
+		$embed   = new Embed( new Crawler( $client ) );
+		$allowed = [];
 
-		try {
-			$infos = $embed->getMulti( ...$fetch );
-		} catch ( \Throwable $e ) {
-			// A blocked URL fails the whole batch, so fetch each URL on its own.
-			$infos = [];
-
-			foreach ( $fetch as $index => $url ) {
-				try {
-					$infos[ $index ] = $embed->get( $url );
-				} catch ( \Throwable $e ) {
-					$infos[ $index ] = null;
-				}
+		// Check each URL against embed's URL policy first, so a blocked one can't fail the whole batch.
+		foreach ( $fetch as $url ) {
+			try {
+				$client->getUrlPolicy()->validate( $embed->getCrawler()->createRequest( 'GET', $url ) );
+				$allowed[] = $url;
+			} catch ( \Throwable $e ) {
+				$data[ $url ] = [];
+				maipp_set_transient( $url, [] );
 			}
 		}
 
-		// Loop through the results.
-		foreach ( $infos as $index => $info ) {
-			$url    = $fetch[ $index ];
+		// Fetch the rest in one parallel batch. If it still fails, they all get the fallback, uncached so the next view tries again.
+		try {
+			$infos  = $allowed ? $embed->getMulti( ...$allowed ) : [];
+			$failed = false;
+		} catch ( \Throwable $e ) {
+			$infos  = [];
+			$failed = true;
+		}
+
+		foreach ( $allowed as $index => $url ) {
+			$info   = $infos[ $index ] ?? null;
 			$values = [];
 
 			// If no errors, get data.
@@ -93,26 +99,28 @@ class Mai_Post_Preview_Data {
 				$values = $this->data_from_info( $info, $url );
 			}
 
-			// Set data and cache it.
 			$data[ $url ] = $values;
-			maipp_set_transient( $url, $values );
+
+			if ( ! $failed ) {
+				maipp_set_transient( $url, $values );
+			}
 		}
 
 		return $data;
 	}
 
 	/**
-	 * Gets an Embed instance whose network errors come back as failed responses instead of exceptions.
+	 * Gets a curl client whose network errors come back as failed responses instead of exceptions.
 	 *
 	 * @since 0.4.0
 	 *
-	 * @return Embed
+	 * @return CurlClient
 	 */
-	function get_embed() {
+	function get_client() {
 		$client = new CurlClient();
 		$client->setSettings( [ 'ignored_errors' => true ] );
 
-		return new Embed( new Crawler( $client ) );
+		return $client;
 	}
 
 	/**
@@ -127,7 +135,7 @@ class Mai_Post_Preview_Data {
 		// Check transient.
 		if ( false === ( $data = maipp_get_transient( $this->urls ) ) ) {
 			$data  = [];
-			$info = $this->get_embed()->get( $this->urls );
+			$info = ( new Embed( new Crawler( $this->get_client() ) ) )->get( $this->urls );
 
 			// If no error, get data.
 			if ( $info && 200 === $info->getResponse()->getStatusCode() ) {
