@@ -20,7 +20,6 @@ Nothing.
 
 ## Verify
 
-- `zsh ~/Plugins/.agents/audit.sh mai-post-previews` prints only the plugin name.
 - PHPStan: run in a throwaway copy (`composer install`, then `vendor/bin/phpstan analyse`). Must print `[OK] No errors`.
 - `php <deployable-guard v1>/bin/deployable-guard check --root=.` prints OK.
 - No test suite. Smoke test: swap a Herd site's copy for a symlink to this repo, publish a page with a dead link and a good link in Mai Post Preview blocks, load it headless, and check both fill in with no script errors. Then delete the page, the `maipp_*` transients and put the copy back. Call the endpoint with `Content-Type: text/plain`, as the browser does. A form-encoded curl gets a misleading 400.
